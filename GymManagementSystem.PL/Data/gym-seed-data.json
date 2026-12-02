@@ -1,0 +1,200 @@
+{
+  "members": [
+    {
+      "id": 1,
+      "name": "Mariam Hassan",
+      "email": "mariam.hassan@example.com",
+      "phone": "01012345678",
+      "dateOfBirth": "1998-04-12T00:00:00",
+      "gender": "Female",
+      "address": {
+        "buildingNumber": "12",
+        "street": "Nile Street",
+        "city": "Cairo"
+      },
+      "photo": null,
+      "joinDate": "2026-01-15T00:00:00",
+      "healthRecord": {
+        "id": 1,
+        "memberId": 1,
+        "height": 165,
+        "weight": 60,
+        "bloodType": "A+",
+        "note": "No known medical conditions",
+        "lastUpdate": "2026-01-15T00:00:00"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Omar Khaled",
+      "email": "omar.khaled@example.com",
+      "phone": "01023456789",
+      "dateOfBirth": "1995-09-23T00:00:00",
+      "gender": "Male",
+      "address": {
+        "buildingNumber": "8",
+        "street": "Garden Avenue",
+        "city": "Giza"
+      },
+      "photo": null,
+      "joinDate": "2026-02-01T00:00:00",
+      "healthRecord": {
+        "id": 2,
+        "memberId": 2,
+        "height": 178,
+        "weight": 82,
+        "bloodType": "O+",
+        "note": "",
+        "lastUpdate": "2026-02-01T00:00:00"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Salma Nabil",
+      "email": "salma.nabil@example.com",
+      "phone": "01034567890",
+      "dateOfBirth": "2000-06-05T00:00:00",
+      "gender": "Female",
+      "address": {
+        "buildingNumber": "21",
+        "street": "University Road",
+        "city": "Alexandria"
+      },
+      "photo": null,
+      "joinDate": "2026-03-10T00:00:00",
+      "healthRecord": {
+        "id": 3,
+        "memberId": 3,
+        "height": 170,
+        "weight": 64,
+        "bloodType": "B+",
+        "note": "Prefers low-impact training",
+        "lastUpdate": "2026-03-10T00:00:00"
+      }
+    }
+  ],
+  "trainers": [
+    {
+      "id": 1,
+      "name": "Youssef Adel",
+      "email": "youssef.adel@example.com",
+      "phone": "01112345678",
+      "dateOfBirth": "1988-02-14T00:00:00",
+      "gender": "Male",
+      "address": {
+        "buildingNumber": "4",
+        "street": "Fitness Boulevard",
+        "city": "Cairo"
+      },
+      "specialties": "GeneralFitness",
+      "hireDate": "2024-06-01T00:00:00"
+    },
+    {
+      "id": 2,
+      "name": "Nour Samir",
+      "email": "nour.samir@example.com",
+      "phone": "01123456789",
+      "dateOfBirth": "1990-11-30T00:00:00",
+      "gender": "Female",
+      "address": {
+        "buildingNumber": "15",
+        "street": "Palm Street",
+        "city": "Giza"
+      },
+      "specialties": "Yoga",
+      "hireDate": "2023-09-15T00:00:00"
+    }
+  ],
+  "plans": [
+    {
+      "id": 1,
+      "name": "Monthly Starter",
+      "description": "One month of gym access",
+      "durationDays": 30,
+      "price": 500,
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "name": "Quarterly Fitness",
+      "description": "Three months of gym access",
+      "durationDays": 90,
+      "price": 1350,
+      "isActive": true
+    },
+    {
+      "id": 3,
+      "name": "Annual Wellness",
+      "description": "One year of gym access",
+      "durationDays": 365,
+      "price": 4800,
+      "isActive": true
+    }
+  ],
+  "sessions": [
+    {
+      "id": 1,
+      "description": "Yoga flow for all levels",
+      "capacity": 15,
+      "startDate": "2026-12-10T09:00:00",
+      "endDate": "2026-12-10T10:00:00",
+      "trainerId": 2,
+      "categoryId": 3
+    },
+    {
+      "id": 2,
+      "description": "Full-body strength fundamentals",
+      "capacity": 12,
+      "startDate": "2026-12-11T17:00:00",
+      "endDate": "2026-12-11T18:00:00",
+      "trainerId": 1,
+      "categoryId": 2
+    }
+  ],
+  "memberships": [
+    {
+      "id": 1,
+      "memberId": 1,
+      "planId": 2,
+      "startDate": "2026-03-10T00:00:00",
+      "endDate": "2026-06-08T00:00:00"
+    },
+    {
+      "id": 2,
+      "memberId": 2,
+      "planId": 1,
+      "startDate": "2026-02-01T00:00:00",
+      "endDate": "2026-03-03T00:00:00"
+    },
+    {
+      "id": 3,
+      "memberId": 3,
+      "planId": 3,
+      "startDate": "2026-03-10T00:00:00",
+      "endDate": "2027-03-10T00:00:00"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "memberId": 1,
+      "sessionId": 1,
+      "bookingDate": "2026-12-01T12:00:00",
+      "isAttended": false
+    },
+    {
+      "id": 2,
+      "memberId": 2,
+      "sessionId": 2,
+      "bookingDate": "2026-12-01T12:15:00",
+      "isAttended": false
+    },
+    {
+      "id": 3,
+      "memberId": 3,
+      "sessionId": 1,
+      "bookingDate": "2026-12-01T12:30:00",
+      "isAttended": false
+    }
+  ]
+}

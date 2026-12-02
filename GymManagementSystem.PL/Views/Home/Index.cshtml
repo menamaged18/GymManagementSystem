@@ -1,0 +1,5 @@
+﻿@{
+    ViewData["Title"] = "Gym Management";
+}
+<div class="py-5 text-center"><h1 class="display-4 fw-bold">Gym Management System</h1><p class="lead">Manage members, trainers, plans, sessions, memberships and bookings.</p></div>
+<div class="row g-4"><div class="col-md-4"><div class="card h-100"><div class="card-body"><h3>Members</h3><p>Register members and maintain health records.</p><a asp-controller="Member" asp-action="Index" class="btn btn-primary">Manage</a></div></div></div><div class="col-md-4"><div class="card h-100"><div class="card-body"><h3>Sessions</h3><p>Schedule sessions and track bookings.</p><a asp-controller="Session" asp-action="Index" class="btn btn-primary">Manage</a></div></div></div><div class="col-md-4"><div class="card h-100"><div class="card-body"><h3>Memberships</h3><p>Assign active plans to members.</p><a asp-controller="MemberPlan" asp-action="Index" class="btn btn-primary">Manage</a></div></div></div></div>

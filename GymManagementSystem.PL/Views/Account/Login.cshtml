@@ -1,0 +1,38 @@
+@model GymManagementSystem.PL.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<section class="auth-section">
+    <div class="auth-card">
+        <div class="auth-card-heading">
+            <span class="auth-eyebrow">WELCOME BACK</span>
+            <h1>Sign in to your account</h1>
+            <p>Access your gym dashboard and keep your training on track.</p>
+        </div>
+        <form asp-action="Login" method="post" class="auth-form">
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+            <div asp-validation-summary="All" class="validation-summary text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email address</label>
+                <input asp-for="Email" class="form-control auth-input" placeholder="you@example.com" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" class="form-control auth-input" placeholder="Enter your password" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+            <div class="form-check mb-4">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label">Keep me signed in</label>
+            </div>
+            <button type="submit" class="btn btn-accent auth-submit">Sign in</button>
+        </form>
+        <div class="auth-card-footer">New to FitLife? <a asp-action="Register">Create an account</a></div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,2 @@
+@model GymManagementSystem.DAL.Entities.Member
+@{ViewData["Title"]="Member Details";}<h2>@Model.Name</h2><dl class="row"><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd><dt class="col-sm-3">Phone</dt><dd class="col-sm-9">@Model.Phone</dd><dt class="col-sm-3">Address</dt><dd class="col-sm-9">@Model.Address.BuildingNumber @Model.Address.Street, @Model.Address.City</dd></dl>

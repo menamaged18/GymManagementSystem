@@ -1,0 +1,320 @@
+html {
+  font-size: 14px;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+:root {
+  --fitlife-ink: #142236;
+  --fitlife-muted: #6b7788;
+  --fitlife-accent: #d7fb55;
+  --fitlife-page: #f4f6f8;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--fitlife-ink);
+  background: var(--fitlife-page);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(215, 251, 85, 0.4);
+}
+
+.site-header {
+  position: relative;
+  z-index: 10;
+  background: #101c2c;
+  box-shadow: 0 8px 24px rgba(16, 28, 44, 0.12);
+}
+
+.site-navbar {
+  min-height: 76px;
+  padding: 0.75rem 0;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #fff;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+}
+
+.site-brand:hover, .site-brand:focus {
+  color: #fff;
+}
+
+.site-brand strong, .site-brand small {
+  display: block;
+}
+
+.site-brand strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.site-brand small {
+  margin-top: 0.25rem;
+  color: #aab6c5;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--fitlife-ink);
+  background: var(--fitlife-accent);
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.site-navbar .navbar-nav .nav-link {
+  padding: 0.65rem 0.8rem;
+  color: #d3dae3;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.site-navbar .navbar-nav .nav-link:hover,
+.site-navbar .navbar-nav .nav-link:focus,
+.site-navbar .navbar-nav .nav-link.show {
+  color: var(--fitlife-accent);
+}
+
+.site-navbar .navbar-toggler {
+  border-color: #667487;
+}
+
+.site-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.site-navbar .dropdown-menu {
+  margin-top: 0.65rem;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(16, 28, 44, 0.2);
+}
+
+.site-navbar .dropdown-item {
+  padding: 0.6rem 0.75rem;
+  border-radius: 7px;
+  color: var(--fitlife-ink);
+  font-weight: 500;
+}
+
+.site-navbar .dropdown-item:hover,
+.site-navbar .dropdown-item:focus {
+  color: var(--fitlife-ink);
+  background: #eff5dd;
+}
+
+.btn-accent {
+  border: 1px solid var(--fitlife-accent);
+  border-radius: 8px;
+  color: var(--fitlife-ink);
+  background: var(--fitlife-accent);
+  font-weight: 700;
+}
+
+.btn-accent:hover, .btn-accent:focus {
+  border-color: var(--fitlife-accent);
+  color: var(--fitlife-ink);
+  background: var(--fitlife-accent);
+}
+
+.btn:not(.navbar-toggler),
+.btn:not(.navbar-toggler):hover,
+.btn:not(.navbar-toggler):focus,
+.btn:not(.navbar-toggler):active,
+.btn:not(.navbar-toggler).active,
+.btn:not(.navbar-toggler):disabled,
+.btn:not(.navbar-toggler).disabled {
+  border-color: var(--fitlife-accent);
+  color: var(--fitlife-ink);
+  background-color: var(--fitlife-accent);
+}
+
+.btn:not(.navbar-toggler):hover,
+.btn:not(.navbar-toggler):focus,
+.btn:not(.navbar-toggler):active,
+.btn:not(.navbar-toggler).active {
+  filter: brightness(0.96);
+}
+
+.site-navbar .navbar-toggler {
+  border-color: var(--fitlife-accent);
+  background-color: var(--fitlife-accent);
+}
+
+.site-navbar .navbar-toggler-icon {
+  filter: none;
+}
+
+.nav-logout {
+  padding: 0.45rem 0.85rem !important;
+}
+
+.site-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.page-container {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.site-footer {
+  flex-shrink: 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid #e1e6eb;
+  color: var(--fitlife-muted);
+  background: #fff;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: var(--fitlife-muted);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--fitlife-ink);
+}
+
+.auth-section {
+  display: flex;
+  min-height: min(72vh, 760px);
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  width: min(100%, 480px);
+  padding: clamp(1.75rem, 5vw, 2.75rem);
+  border: 1px solid #e8edf1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(20, 34, 54, 0.1);
+}
+
+.auth-card-heading {
+  margin-bottom: 1.8rem;
+}
+
+.auth-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: #60712b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.auth-card-heading h1 {
+  margin: 0 0 0.55rem;
+  color: var(--fitlife-ink);
+  font-size: clamp(1.65rem, 4vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.auth-card-heading p {
+  margin: 0;
+  color: var(--fitlife-muted);
+  line-height: 1.6;
+}
+
+.auth-form .form-label {
+  margin-bottom: 0.45rem;
+  color: #27364a;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.auth-input {
+  min-height: 48px;
+  border-color: #dfe5eb;
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+
+.auth-input:focus {
+  border-color: #a4c63d;
+  background: #fff;
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 48px;
+}
+
+.auth-card-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #edf0f3;
+  color: var(--fitlife-muted);
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.auth-card-footer a {
+  color: #50661b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-card-footer a:hover {
+  text-decoration: underline;
+}
+
+.validation-summary:empty {
+  display: none;
+}
+
+.validation-summary:not(:empty) {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #fff0f0;
+}
+
+@media (max-width: 991.98px) {
+  .site-navbar .navbar-nav {
+    align-items: stretch !important;
+    padding-top: 0.75rem;
+  }
+
+  .site-navbar .dropdown-menu {
+    margin-top: 0;
+    background: #1b2b40;
+  }
+
+  .site-navbar .dropdown-item {
+    color: #e4e9ef;
+  }
+
+  .site-navbar .dropdown-item:hover,
+  .site-navbar .dropdown-item:focus {
+    color: #fff;
+    background: #2a3c52;
+  }
+}

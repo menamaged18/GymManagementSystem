@@ -1,0 +1,2 @@
+@model GymManagementSystem.DAL.Entities.Session
+@{ViewData["Title"]="Session Details";}<h2>@Model.Description</h2><dl class="row"><dt class="col-3">Trainer</dt><dd class="col-9">@Model.Trainer.Name</dd><dt class="col-3">Category</dt><dd class="col-9">@Model.Category.CategoryName</dd><dt class="col-3">Capacity</dt><dd class="col-9">@Model.Capacity</dd><dt class="col-3">Time</dt><dd class="col-9">@Model.StartDate:g - @Model.EndDate:g</dd></dl>

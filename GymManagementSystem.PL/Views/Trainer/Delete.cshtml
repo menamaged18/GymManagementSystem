@@ -1,0 +1,2 @@
+@model GymManagementSystem.DAL.Entities.Trainer
+<h2>Delete @Model.Name?</h2><form asp-action="DeleteConfirmed" method="post"><input type="hidden" name="id" value="@Model.Id"/><button class="btn btn-danger">Delete</button></form>

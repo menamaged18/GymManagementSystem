@@ -1,0 +1,2 @@
+@model GymManagementSystem.DAL.Entities.Session
+<h2>Delete Session?</h2><p>@Model.Description</p><form asp-action="DeleteConfirmed" method="post"><input type="hidden" name="id" value="@Model.Id"/><button class="btn btn-danger">Delete</button></form>
