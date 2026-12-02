@@ -1,0 +1,109 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <section class="dashboard-heading">
+        <div>
+            <span class="dashboard-eyebrow">ADMINISTRATION</span>
+            <h1>Gym Management Dashboard</h1>
+            <p>Manage every part of the gym from one place.</p>
+        </div>
+        <span class="dashboard-role">@((User.IsInRole("Admin") ? "Administrator" : "Member"))</span>
+    </section>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="row g-4 dashboard-grid">
+            <div class="col-md-6 col-xl-4">
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon" aria-hidden="true">M</div>
+                    <h2>Members</h2>
+                    <p>Register members, edit profiles and maintain health records.</p>
+                    <div class="dashboard-actions">
+                        <a asp-controller="Member" asp-action="Index" class="btn">Manage members</a>
+                        <a asp-controller="Member" asp-action="Create" class="dashboard-link">Add member</a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon" aria-hidden="true">T</div>
+                    <h2>Trainers</h2>
+                    <p>Add trainers, update specialties and manage profiles.</p>
+                    <div class="dashboard-actions">
+                        <a asp-controller="Trainer" asp-action="Index" class="btn">Manage trainers</a>
+                        <a asp-controller="Trainer" asp-action="Create" class="dashboard-link">Add trainer</a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon" aria-hidden="true">P</div>
+                    <h2>Plans</h2>
+                    <p>Review memberships, edit plan details and activate plans.</p>
+                    <div class="dashboard-actions">
+                        <a asp-controller="Plan" asp-action="Index" class="btn">Manage plans</a>
+                        <span class="dashboard-link dashboard-link-muted">Activate or edit</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon" aria-hidden="true">S</div>
+                    <h2>Sessions</h2>
+                    <p>Schedule training sessions and manage dates and capacity.</p>
+                    <div class="dashboard-actions">
+                        <a asp-controller="Session" asp-action="Index" class="btn">Manage sessions</a>
+                        <a asp-controller="Session" asp-action="Create" class="dashboard-link">Add session</a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon" aria-hidden="true">H</div>
+                    <h2>Memberships</h2>
+                    <p>Assign plans to members and cancel memberships.</p>
+                    <div class="dashboard-actions">
+                        <a asp-controller="MemberPlan" asp-action="Index" class="btn">Manage memberships</a>
+                        <a asp-controller="MemberPlan" asp-action="Create" class="dashboard-link">Assign plan</a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon" aria-hidden="true">B</div>
+                    <h2>Bookings</h2>
+                    <p>Create bookings and view or cancel session attendance.</p>
+                    <div class="dashboard-actions">
+                        <a asp-controller="MemberSession" asp-action="Index" class="btn">Manage bookings</a>
+                        <a asp-controller="MemberSession" asp-action="Create" class="dashboard-link">Create booking</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="dashboard-member-panel">
+            <h2>Welcome to FitLife</h2>
+            <p>Use your account navigation to access the areas available to members.</p>
+            <a asp-controller="Session" asp-action="Index" class="btn">View sessions</a>
+        </div>
+    }
+}
+else
+{
+    <section class="dashboard-heading dashboard-heading-public">
+        <div>
+            <span class="dashboard-eyebrow">FITLIFE GYM</span>
+            <h1>Gym Management System</h1>
+            <p>Sign in to manage members, trainers, plans, sessions, memberships and bookings.</p>
+        </div>
+        <div class="dashboard-actions">
+            <a asp-controller="Account" asp-action="Login" class="btn">Sign in</a>
+            <a asp-controller="Account" asp-action="Register" class="dashboard-link">Create account</a>
+        </div>
+    </section>
+}

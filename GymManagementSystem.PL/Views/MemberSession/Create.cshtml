@@ -1,0 +1,117 @@
+@{
+    ViewData["Title"] = "Create Booking";
+}
+<h2>Create Booking</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label for="memberSearch" class="form-label">Member</label>
+        <div class="member-search">
+            <input id="memberSearch" type="search" class="form-control" placeholder="Start typing a member name" autocomplete="off" required aria-autocomplete="list" aria-controls="memberResults" />
+            <div id="memberResults" class="member-search-results" role="listbox" hidden></div>
+        </div>
+        <select id="memberId" name="memberId" asp-items="ViewBag.Members" hidden>
+            <option value="">Choose a member</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="sessionSearch" class="form-label">Session</label>
+        <div class="member-search">
+            <input id="sessionSearch" type="search" class="form-control" placeholder="Start typing a session name" autocomplete="off" required aria-autocomplete="list" aria-controls="sessionResults" />
+            <div id="sessionResults" class="member-search-results" role="listbox" hidden></div>
+        </div>
+        <select id="sessionId" name="sessionId" asp-items="ViewBag.Sessions" hidden>
+            <option value="">Choose a session</option>
+        </select>
+    </div>
+    <button class="btn btn-primary">Book</button>
+</form>
+
+@section Scripts {
+    <script>
+        (() => {
+            const setupSearch = (searchId, selectId, resultsId, emptyMessage) => {
+                const searchInput = document.getElementById(searchId);
+                const select = document.getElementById(selectId);
+                const results = document.getElementById(resultsId);
+                const options = Array.from(select.options).filter(option => option.value !== "");
+
+                const hideResults = () => {
+                    results.hidden = true;
+                    results.replaceChildren();
+                };
+
+                searchInput.addEventListener("input", () => {
+                    select.value = "";
+                    searchInput.setCustomValidity("");
+                    results.replaceChildren();
+
+                    const query = searchInput.value.trim().toLocaleLowerCase();
+                    if (!query) {
+                        hideResults();
+                        return;
+                    }
+
+                    const matches = options.filter(option =>
+                        option.text.toLocaleLowerCase().includes(query) || option.value.includes(query));
+
+                    if (matches.length === 0) {
+                        const message = document.createElement("div");
+                        message.className = "member-search-empty";
+                        message.textContent = emptyMessage;
+                        results.append(message);
+                    } else {
+                        for (const option of matches.slice(0, 8)) {
+                            const choice = document.createElement("button");
+                            choice.type = "button";
+                            choice.className = "member-search-option";
+                            choice.role = "option";
+                            const label = `${option.text} (ID: ${option.value})`;
+                            choice.textContent = label;
+                            choice.addEventListener("click", () => {
+                                select.value = option.value;
+                                searchInput.value = label;
+                                hideResults();
+                            });
+                            results.append(choice);
+                        }
+                    }
+
+                    results.hidden = false;
+                });
+
+                searchInput.addEventListener("keydown", event => {
+                    if (event.key === "Escape") hideResults();
+                });
+
+                searchInput.closest(".member-search").addEventListener("mouseleave", hideResults);
+
+                return { searchInput, select };
+            };
+
+            const member = setupSearch("memberSearch", "memberId", "memberResults", "No matching members");
+            const session = setupSearch("sessionSearch", "sessionId", "sessionResults", "No matching sessions");
+
+            document.addEventListener("click", event => {
+                if (!event.target.closest(".member-search")) {
+                    document.querySelectorAll(".member-search-results").forEach(results => {
+                        results.hidden = true;
+                        results.replaceChildren();
+                    });
+                }
+            });
+
+            document.querySelector("form").addEventListener("submit", event => {
+                for (const field of [member, session]) {
+                    if (!field.select.value) {
+                        event.preventDefault();
+                        field.searchInput.setCustomValidity(`Choose ${field.searchInput.id === "memberSearch" ? "a member" : "a session"} from the search results.`);
+                        field.searchInput.reportValidity();
+                        field.searchInput.focus();
+                        return;
+                    }
+                }
+            });
+        })();
+    </script>
+}
+

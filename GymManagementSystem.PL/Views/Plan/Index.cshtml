@@ -1,0 +1,30 @@
+@model IEnumerable<GymManagementSystem.DAL.Entities.Plan>
+@{
+    ViewData["Title"] = "Plans";
+}
+<h2>Plans</h2>
+<table class="table">
+    <thead>
+        <tr><th>Name</th><th>Duration</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var plan in Model)
+        {
+            <tr>
+                <td>@plan.Name</td>
+                <td>@plan.DurationDays days</td>
+                <td>@plan.Price.ToString("C")</td>
+                <td>@(plan.IsActive ? "Active" : "Inactive")</td>
+                <td>
+                    <div class="table-actions">
+                        <a asp-action="Details" asp-route-id="@plan.Id" class="btn btn-sm action-link">Details</a>
+                        <a asp-action="Edit" asp-route-id="@plan.Id" class="btn btn-sm action-link">Edit</a>
+                        <form asp-action="Activate" asp-route-id="@plan.Id" method="post">
+                            <button class="btn btn-sm plan-toggle">@(plan.IsActive ? "Deactivate" : "Activate")</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

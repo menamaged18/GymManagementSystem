@@ -1,0 +1,40 @@
+@model GymManagementSystem.DAL.Entities.Member
+@{
+    ViewData["Title"] = "Member Details";
+}
+<h2>@Model.Name</h2>
+@if (!string.IsNullOrWhiteSpace(Model.Photo))
+{
+    <img src="@Url.Content(Model.Photo)" alt="@Model.Name profile photo" class="img-thumbnail mb-3" style="max-width: 240px; max-height: 240px;" />
+}
+else
+{
+    <p>No profile photo has been uploaded.</p>
+}
+<dl class="row">
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Phone</dt>
+    <dd class="col-sm-9">@Model.Phone</dd>
+    <dt class="col-sm-3">Address</dt>
+    <dd class="col-sm-9">@Model.Address.BuildingNumber @Model.Address.Street, @Model.Address.City</dd>
+</dl>
+
+<h3>Health Record</h3>
+@if (Model.HealthRecord is { } healthRecord)
+{
+    <dl class="row">
+        <dt class="col-sm-3">Height</dt>
+        <dd class="col-sm-9">@healthRecord.Height cm</dd>
+        <dt class="col-sm-3">Weight</dt>
+        <dd class="col-sm-9">@healthRecord.Weight kg</dd>
+        <dt class="col-sm-3">Blood Type</dt>
+        <dd class="col-sm-9">@healthRecord.BloodType</dd>
+        <dt class="col-sm-3">Note</dt>
+        <dd class="col-sm-9">@(healthRecord.Note ?? "N/A")</dd>
+    </dl>
+}
+else
+{
+    <p>No health record is available for this member.</p>
+}

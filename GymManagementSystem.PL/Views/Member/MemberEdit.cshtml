@@ -1,0 +1,9 @@
+@model GymManagementSystem.PL.Models.MemberViewModel
+@{ViewData["Title"]="Edit Member";}
+<h2>Edit Member</h2>
+<form asp-action="MemberEdit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id"/>
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <partial name="_MemberForm"/>
+    <button class="btn btn-primary">Save</button>
+</form>

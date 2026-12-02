@@ -1,0 +1,23 @@
+@model IEnumerable<GymManagementSystem.DAL.Entities.Trainer>
+@{ViewData["Title"]="Trainers";}
+<div class="d-flex justify-content-between"><h2>Trainers</h2><a asp-action="Create" class="btn btn-primary">Add Trainer</a></div>
+<table class="table table-striped">
+    <thead><tr><th>Name</th><th>Email</th><th>Specialty</th><th>Actions</th></tr></thead>
+    <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td>@x.Name</td>
+                <td>@x.Email</td>
+                <td>@x.Specialties</td>
+                <td>
+                    <div class="table-actions">
+                        <a asp-action="Details" asp-route-id="@x.Id" class="btn btn-sm action-link">Details</a>
+                        <a asp-action="Edit" asp-route-id="@x.Id" class="btn btn-sm action-link">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@x.Id" class="btn btn-sm action-link action-delete">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

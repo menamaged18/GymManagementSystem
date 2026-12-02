@@ -1,0 +1,26 @@
+@model IEnumerable<GymManagementSystem.DAL.Entities.Session>
+@{ViewData["Title"]="Sessions";}
+<div class="d-flex justify-content-between"><h2>Sessions</h2>@if (User.IsInRole("Admin")){<a asp-action="Create" class="btn btn-primary">Add Session</a>}</div>
+<table class="table">
+    <thead><tr><th>Description</th><th>Trainer</th><th>Category</th><th>Dates</th><th>Actions</th></tr></thead>
+    <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td>@x.Description</td>
+                <td>@x.Trainer.Name</td>
+                <td>@x.Category.CategoryName</td>
+                <td>@x.StartDate:g - @x.EndDate:g</td>
+                <td>
+                    <div class="table-actions">
+                        <a asp-action="Details" asp-route-id="@x.Id" class="btn btn-sm action-link">Details</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@x.Id" class="btn btn-sm action-link">Edit</a>
+                        }
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

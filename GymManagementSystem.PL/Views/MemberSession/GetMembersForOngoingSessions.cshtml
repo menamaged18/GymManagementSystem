@@ -1,0 +1,2 @@
+@model IEnumerable<GymManagementSystem.DAL.Entities.Member>
+@{ViewData["Title"]="Ongoing Members";}<h2>Members in Ongoing Sessions</h2><table class="table"><tbody>@foreach(var x in Model){<tr><td>@x.Name</td><td>@x.Email</td></tr>}</tbody></table>
